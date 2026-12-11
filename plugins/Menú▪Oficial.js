@@ -74,7 +74,9 @@ const defaultMenu = {
     let _package = JSON.parse(await promises.readFile(join(__dirname, '../package.json')).catch(_ => ({}))) || {}
     let { exp, cookie, level, role } = global.db.data.users[m.sender]
     let { min, xp, max } = xpRange(level, global.multiplier)
-    let name = await conn.getName(m.sender).catch(() => m.sender.split('@')[0])
+    let name
+    try { name = await conn.getName(m.sender) } catch { name = m.sender.split('@')[0] }
+    if (!name || typeof name !== 'string') name = m.sender.split('@')[0]
     let d = new Date(new Date + 3600000)
     let locale = 'es'
     let weton = ['Pahing', 'Pon', 'Wage', 'Kliwon', 'Legi'][Math.floor(d / 84600000) % 5]
@@ -147,12 +149,14 @@ const defaultMenu = {
       after
     ].join('\n')
     let text = typeof conn.menu == 'string' ? conn.menu : typeof conn.menu == 'object' ? _text : ''
+    let meName = 'Egoísta Bot 👑'
+    try { meName = conn.getName(conn.user.jid) || meName } catch {}
     let replace = {
       '%': '%',
       p: _p, uptime, muptime,
       taguser: '@' + m.sender.split("@s.whatsapp.net")[0],
       wasp: '@0',
-      me: conn.getName(conn.user.jid),
+      me: meName,
       npmname: _package.name,
       version: _package.version,
       npmdesc: _package.description,
@@ -171,7 +175,6 @@ const defaultMenu = {
 
     await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key }})
 
-    // ✅ FIX: thumbnail = Buffer, thumbnailUrl = STRING, nunca Buffer
     let thumb = global.imgmenu
     if (!Buffer.isBuffer(thumb)) {
       try { thumb = await (await fetch('https://files.evogb.win/yoMAez.jpg')).buffer() } catch { thumb = null }
