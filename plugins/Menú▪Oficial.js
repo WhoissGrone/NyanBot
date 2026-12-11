@@ -172,27 +172,32 @@ const defaultMenu = {
       readmore: readMore
     }
     text = text.replace(new RegExp(`%(${Object.keys(replace).sort((a, b) => b.length - a.length).join`|`})`, 'g'), (_, name) => '' + replace[name])
+    text = String(text.trim())
+    if (!text) text = '💜 Egoísta Bot 👑\nMenú no disponible, intenta de nuevo.'
 
-    await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key }})
+    // 💜 Reacción corazón morado
+    try { await m.react('💜') } catch { try { await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key }}) } catch {} }
 
     let thumb = global.imgmenu
     if (!Buffer.isBuffer(thumb)) {
       try { thumb = await (await fetch('https://files.evogb.win/yoMAez.jpg')).buffer() } catch { thumb = null }
     }
 
+    // ✅ TEXTO como mensaje, NO como caption - así sí aparece completo
     await conn.sendMessage(m.chat, {
-      image: thumb,
-      caption: String(text.trim()),
-      mentions: conn.parseMention(text.trim()),
+      text: text,
+      mentions: conn.parseMention(text),
       contextInfo: {
-        mentionedJid: conn.parseMention(text.trim()),
+        mentionedJid: conn.parseMention(text),
+        isForwarded: true,
+        forwardingScore: 999,
         externalAdReply: {
           mediaType: 1,
           renderLargerThumbnail: true,
           thumbnail: thumb,
           thumbnailUrl: 'https://files.evogb.win/yoMAez.jpg',
-          title: String(global.botname || '💜 Egoísta Bot 👑'),
-          body: 'Egoísta Bot 👑 - Menú Oficial',
+          title: '💜 Egoísta Bot 👑',
+          body: '💜 Menú Oficial - Egoísta Bot',
           sourceUrl: 'https://chat.whatsapp.com/IVgxD0TWWuSA0lVoexudIS'
         }
       }
