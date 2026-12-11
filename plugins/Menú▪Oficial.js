@@ -32,7 +32,7 @@ let tags = {
 }
 const defaultMenu = {
   before: `
-*┏━「🐱⸽⃕NʏᴀɴCᴀᴛBᴏᴛ-MD🍁⃨፝⃕✰」━⊜*
+*┏━「💜⸽⃕EgoístaBot-MD👑⃨፝⃕✰」━⊜*
 ┃⋄ 🕒 *Hora*: %time
 ┃⋄ 🗓 *Fecha*: %date
 ┃⋄ 📅 *Día*: %week
@@ -48,7 +48,7 @@ const defaultMenu = {
 ┗━━◘
 
 ┏━━⊜ *_INFO BOT_* ━⊜
-┃⋄ 👤 *Owner*: @50499698072
+┃⋄ 👤 *Owner*: Egoísta 👑
 ┃⋄ 💻 *Versión*: %version
 ┃⋄ 📊 *Usuarios*: %totalreg
 ┃⋄ 🗃️ *Lib*: Baileys-MD
@@ -74,7 +74,7 @@ const defaultMenu = {
     let _package = JSON.parse(await promises.readFile(join(__dirname, '../package.json')).catch(_ => ({}))) || {}
     let { exp, cookie, level, role } = global.db.data.users[m.sender]
     let { min, xp, max } = xpRange(level, global.multiplier)
-    let name = await conn.getName(m.sender)
+    let name = await conn.getName(m.sender).catch(() => m.sender.split('@')[0])
     let d = new Date(new Date + 3600000)
     let locale = 'es'
     let weton = ['Pahing', 'Pon', 'Wage', 'Kliwon', 'Legi'][Math.floor(d / 84600000) % 5]
@@ -100,6 +100,7 @@ const defaultMenu = {
     if (process.send) {
       process.send('uptime')
       _muptime = await new Promise(resolve => {
+        process.send('uptime')
         process.once('message', resolve)
         setTimeout(resolve, 1000)
       }) * 1000
@@ -108,9 +109,9 @@ const defaultMenu = {
     let uptime = clockString(_uptime)
     let totalreg = Object.keys(global.db.data.users).length
     let rtotalreg = Object.values(global.db.data.users).filter(user => user.registered == true).length
-     let help = Object.values(plugins).filter(plugin => !plugin.disabled).map(plugin => {
+     let help = Object.values(global.plugins).filter(plugin => !plugin.disabled).map(plugin => {
       return {
-        help: Array.isArray(plugin.tags) ? plugin.help : [plugin.help],
+        help: Array.isArray(plugin.help) ? plugin.help : [plugin.help],
         tags: Array.isArray(plugin.tags) ? plugin.tags : [plugin.tags],
         prefix: 'customPrefix' in plugin,
         cookie: plugin.cookie,
@@ -156,7 +157,7 @@ const defaultMenu = {
       version: _package.version,
       npmdesc: _package.description,
       npmmain: _package.main,
-      author: _package.author.name,
+      author: _package.author?.name || 'Egoísta 👑',
       license: _package.license,
       exp: exp - min,
       maxexp: xp,
@@ -168,17 +169,31 @@ const defaultMenu = {
     }
     text = text.replace(new RegExp(`%(${Object.keys(replace).sort((a, b) => b.length - a.length).join`|`})`, 'g'), (_, name) => '' + replace[name])
 
-                await conn.sendMessage(m.chat, { react: { text: '🐱', key: m.key }})
-                await conn.sendUrl(m.chat, text.trim(), m, {
-         externalAdReply: {
-            mediaType: 1,
-            renderLargerThumbnail: true,
-            thumbnail: imgmenu,
-            thumbnailUrl: imgmenu,
-            title: botname,
-         },
-         mentionedJid: conn.parseMention(text.trim())
-      })
+    await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key }})
+
+    // ✅ FIX: thumbnail = Buffer, thumbnailUrl = STRING, nunca Buffer
+    let thumb = global.imgmenu
+    if (!Buffer.isBuffer(thumb)) {
+      try { thumb = await (await fetch('https://files.evogb.win/yoMAez.jpg')).buffer() } catch { thumb = null }
+    }
+
+    await conn.sendMessage(m.chat, {
+      image: thumb,
+      caption: String(text.trim()),
+      mentions: conn.parseMention(text.trim()),
+      contextInfo: {
+        mentionedJid: conn.parseMention(text.trim()),
+        externalAdReply: {
+          mediaType: 1,
+          renderLargerThumbnail: true,
+          thumbnail: thumb,
+          thumbnailUrl: 'https://files.evogb.win/yoMAez.jpg',
+          title: String(global.botname || '💜 Egoísta Bot 👑'),
+          body: 'Egoísta Bot 👑 - Menú Oficial',
+          sourceUrl: 'https://chat.whatsapp.com/IVgxD0TWWuSA0lVoexudIS'
+        }
+      }
+    }, { quoted: m })
 
   } catch (e) {
     conn.reply(m.chat, '❎ Lo sentimos, el menú tiene un error.', m)
@@ -192,7 +207,6 @@ handler.command = ['menu', 'help', 'menú']
 handler.register = false
 
 export default handler
-
 
 const more = String.fromCharCode(8206)
 const readMore = more.repeat(4001)
