@@ -189,7 +189,7 @@ const defaultMenu = {
 handler.help = ['menu', 'help']
 handler.tags = ['main']
 handler.command = ['menu', 'help', 'menú'] 
-handler.register = true
+handler.register = false
 
 export default handler
 
