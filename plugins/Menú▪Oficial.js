@@ -175,36 +175,55 @@ const defaultMenu = {
     text = String(text.trim())
     if (!text) text = '💜 Egoísta Bot 👑\nMenú no disponible, intenta de nuevo.'
 
-    // 💜 Reacción corazón morado
-    try { await m.react('💜') } catch { try { await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key }}) } catch {} }
+    // 💜 Reacción
+    try { await m.react('💜') } catch {}
 
-    let thumb = global.imgmenu
-    if (!Buffer.isBuffer(thumb)) {
-      try { thumb = await (await fetch('https://files.evogb.win/yoMAez.jpg')).buffer() } catch { thumb = null }
+    // ✅ PASO 1: Intenta mandar con miniatura morada
+    // ✅ PASO 2: Si falla, manda solo texto plano
+    // ✅ PASO 3: Si falla, manda con conn.reply
+    let enviado = false
+    try {
+      let thumb = global.imgmenu
+      if (!Buffer.isBuffer(thumb)) {
+        try { thumb = await (await fetch('https://files.evogb.win/yoMAez.jpg')).buffer() } catch { thumb = null }
+      }
+      await conn.sendMessage(m.chat, {
+        text: text,
+        mentions: conn.parseMention(text),
+        contextInfo: {
+          mentionedJid: conn.parseMention(text),
+          externalAdReply: {
+            title: '💜 Egoísta Bot 👑',
+            body: '💜 Menú Oficial - Egoísta Bot',
+            thumbnailUrl: 'https://files.evogb.win/yoMAez.jpg',
+            thumbnail: thumb,
+            sourceUrl: 'https://chat.whatsapp.com/IVgxD0TWWuSA0lVoexudIS',
+            mediaType: 1,
+            renderLargerThumbnail: true
+          }
+        }
+      }, { quoted: m })
+      enviado = true
+    } catch (e1) {
+      console.log('[MENU] Falló con miniatura, intento texto plano:', e1.message)
     }
 
-    // ✅ TEXTO como mensaje, NO como caption - así sí aparece completo
-    await conn.sendMessage(m.chat, {
-      text: text,
-      mentions: conn.parseMention(text),
-      contextInfo: {
-        mentionedJid: conn.parseMention(text),
-        isForwarded: true,
-        forwardingScore: 999,
-        externalAdReply: {
-          mediaType: 1,
-          renderLargerThumbnail: true,
-          thumbnail: thumb,
-          thumbnailUrl: 'https://files.evogb.win/yoMAez.jpg',
-          title: '💜 Egoísta Bot 👑',
-          body: '💜 Menú Oficial - Egoísta Bot',
-          sourceUrl: 'https://chat.whatsapp.com/IVgxD0TWWuSA0lVoexudIS'
-        }
+    if (!enviado) {
+      try {
+        await conn.sendMessage(m.chat, { text: text, mentions: conn.parseMention(text) }, { quoted: m })
+        enviado = true
+      } catch (e2) {
+        console.log('[MENU] Falló texto plano:', e2.message)
       }
-    }, { quoted: m })
+    }
+
+    if (!enviado) {
+      await conn.reply(m.chat, text, m, { mentions: conn.parseMention(text) })
+    }
 
   } catch (e) {
-    conn.reply(m.chat, '❎ Lo sentimos, el menú tiene un error.', m)
+    console.log('[MENU ERROR]', e)
+    try { await conn.reply(m.chat, '💜 Egoísta Bot 👑\nHubo un error al generar el menú: ' + e.message, m) } catch {}
     throw e
   }
 }
