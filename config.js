@@ -5,68 +5,17 @@ import fs from 'fs'
  
 //• ↳ᏢϴΝ ᏞϴՏ ΝႮ́ᎷᎬᎡϴՏ ϘႮᎬ ϘႮᏆᎬᎡᎪՏ
 global.owner = [
-  ['50499698072', '۪〬.࠭⤿ 👑 ⋅ Aʟʙᴇʀᴛᴏ', true],
-  ['19045209846', '۪〬.࠭⤿ 👤 ⋅ LevelUp㋡', true],
-  ['50246028932', '۪〬.࠭⤿ 👤 ⋅ SinNombre', true],
-  ['50232239315', '۪〬.࠭⤿ 👤 ⋅ Xavi', true],
-  ['573012949069', '۪〬.࠭⤿ 👤 ⋅ Yorman', true]
+  ['51916441521', '۪〬.࠭⤿ 👑 ⋅ Egoísta', true]
 ]
 global.mods = [] 
 global.prems = [] 
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
 global.APIs = { // API Prefix
-  // name: 'https://website'
-  amel: 'https://melcanz.com',
-  bx: 'https://bx-hunter.herokuapp.com',
-  nrtm: 'https://nurutomo.herokuapp.com',
-  xteam: 'https://api.xteam.xyz',
-  nzcha: 'http://nzcha-apii.herokuapp.com',
-  bg: 'http://bochil.ddns.net',
-  fdci: 'https://api.fdci.se',
-  dzx: 'https://api.dhamzxploit.my.id',
-  bsbt: 'https://bsbt-api-rest.herokuapp.com',
-  zahir: 'https://zahirr-web.herokuapp.com',
-  zeks: 'https://api.zeks.me',
-  hardianto: 'https://hardianto-chan.herokuapp.com',
-  pencarikode: 'https://pencarikode.xyz', 
-  LeysCoder: 'https://leyscoders-api.herokuapp.com',
-  adiisus: 'https://adiixyzapi.herokuapp.com',
-  lol: 'https://api.lolhuman.xyz',
-  pencarikode: 'https://pencarikode.xyz',
-  Velgrynd: 'https://velgrynd.herokuapp.com',
-  rey: 'https://server-api-rey.herokuapp.com',
-  hardianto: 'http://hardianto-chan.herokuapp.com',
-  shadow: 'https://api.reysekha.xyz',
-  apialc: 'https://api-alc.herokuapp.com',
-  botstyle: 'https://botstyle-api.herokuapp.com',
-  neoxr: 'https://neoxr-api.herokuapp.com',
-  ana: 'https://anabotofc.herokuapp.com/',
-  kanx: 'https://kannxapi.herokuapp.com/',
-  dhnjing: 'https://dhnjing.xyz',
-  violetics: 'https://violetics.pw',
-  fgmods: 'https://api.fgmods.xyz'
+  stellar: 'https://api.stellarwa.xyz'
 },
 global.APIKeys = { // APIKey Here
-  // 'https://website': 'apikey'
-  'https://api-alc.herokuapp.com': 'ConfuMods',
-  'https://api.reysekha.xyz': 'apirey',
-  'https://melcanz.com': 'F3bOrWzY',
-  'https://bx-hunter.herokuapp.com': 'Ikyy69',
-  'https://api.xteam.xyz': '5bd33b276d41d6b4',
-  'https://zahirr-web.herokuapp.com': 'zahirgans',
-  'https://bsbt-api-rest.herokuapp.com': 'benniismael',
-  'https://api.zeks.me': 'apivinz',
-  'https://hardianto-chan.herokuapp.com': 'hardianto',
-  'https://pencarikode.xyz': 'pais', 
-  'https://leyscoders-api.herokuapp.com': 'MIMINGANZ', 
-  'https://server-api-rey.herokuapp.com': 'apirey',
-  'https://api.lolhuman.xyz': '9b817532fadff8fc7cb86862',
-  'https://botstyle-api.herokuapp.com': 'Eyar749L',
-  'https://neoxr-api.herokuapp.com': 'yntkts',
-  'https://anabotofc.herokuapp.com/': 'AnaBot',
-  'https://violetics.pw': 'beta',
-  'https://api.fgmods.xyz': 'KgrTRknD'
+  'https://api.stellarwa.xyz': 'Egoista-Stellar'
 }
 
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
@@ -80,39 +29,36 @@ global.año = d.toLocaleDateString('es', { year: 'numeric' })
 global.tiempo = d.toLocaleString('en-US', { hour: 'numeric', minute: 'numeric', second: 'numeric', hour12: true })
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
-
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑴𝑨𝑹𝑪𝑨𝑺 𝑫𝑬 𝑨𝑮𝑼𝑨◞ • 🍁
-global.ignyc = '\n🐱◌*̥₊ NʏᴀɴCᴀᴛBᴏᴛ ◌❐🎋༉\n❁ཻུ۪۪ ⎧ ୧ㅤ 𝘈𝘭𝘣𝘦𝘳𝘵𝘰ㅤ🎋⋅ ..⃗.\n' 
-global.wm = '\n🐱◌*̥₊ NʏᴀɴCᴀᴛBᴏᴛ ◌❐🎋༉\n❁ཻུ۪۪ ⎧ ୧ㅤ 𝘈𝘭𝘣𝘦𝘳𝘵𝘰ㅤ🎋⋅ ..⃗.\n' 
-global.botname = '🐱◌*̥₊ NʏᴀɴCᴀᴛBᴏᴛ ◌❐🎋༉'
-global.me = '❁ཻུ۪۪ ⎧ ୧ㅤ 𝘈𝘭𝘣𝘦𝘳𝘵𝘰ㅤ🎋⋅ ..⃗.'
+global.ignyc = '\n💜◌*̥₊ EgoístaBot ◌❐👑༉\n❁ཻུ۪۪ ⎧ ୧ㅤ 𝘌𝘨𝘰í𝘴𝘵𝘢ㅤ👑⋅ ..⃗.\n' 
+global.wm = '\n💜◌*̥₊ EgoístaBot ◌❐👑༉\n❁ཻུ۪۪ ⎧ ୧ㅤ 𝘌𝘨𝘰í𝘴𝘵𝘢ㅤ👑⋅ ..⃗.\n' 
+global.botname = '💜◌*̥₊ EgoístaBot ◌❐👑༉'
+global.me = '❁ཻུ۪۪ ⎧ ୧ㅤ 𝘌𝘨𝘰í𝘴𝘵𝘢ㅤ👑⋅ ..⃗.'
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
-
 
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑻𝑬𝑿𝑻𝑶𝑺◞ • 🥗
-global.adimagen = `🌅| Iᴍᴀ́ɢᴇɴᴇs Bʏ NʏᴀɴCᴀᴛBᴏᴛ🌿` 
-global.adanime = `🌸| Aɴɪᴍᴇ Bʏ NʏᴀɴCᴀᴛBᴏᴛ🈴` 
-global.adyoutube = `🍁| Dᴇsᴄᴀʀɢᴀs ᴅᴇ YᴏᴜTᴜʙᴇ🍄` 
-global.adsticker = `🏞️| Sᴛɪᴄᴋᴇʀs Bʏ NʏᴀɴCᴀᴛBᴏᴛ🌺` 
-global.addescargas = `📤| Dᴇsᴄᴀʀɢᴀs Bʏ NʏᴀɴCᴀᴛ🌸`
-global.adnsfw = `🔞| Nsғᴡ Bʏ NʏᴀɴCᴀᴛBᴏᴛ⭐`
+global.adimagen = `🌅| Iᴍᴀ́ɢᴇɴᴇs Bʏ EgoístaBot👑` 
+global.adanime = `🌸| Aɴɪᴍᴇ Bʏ EgoístaBot👑` 
+global.adyoutube = `🍁| Dᴇsᴄᴀʀɢᴀs ᴅᴇ YᴏᴜTᴜʙᴇ👑` 
+global.adsticker = `🏞️| Sᴛɪᴄᴋᴇʀs Bʏ EgoístaBot👑` 
+global.addescargas = `📤| Dᴇsᴄᴀʀɢᴀs Bʏ Egoísta👑`
+global.adnsfw = `🔞| Nsғᴡ Bʏ EgoístaBot👑`
  //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
  
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰ 
 //• ↳ ◜𝑺𝑻𝑰𝑪𝑲𝑬𝑹𝑺◞ • 🍃
-global.packname = `handler.exe = {\n  message: {\n    creator: "Alberto Acosta",\n    botname: "NyanCatBot",\n    fecha: "${fecha}"\n         }\n     };`
-global.author = `A\nL\nB\nE\nR\nT\nO\n\n🐢`
+global.packname = `handler.exe = {\n  message: {\n    creator: "Egoista",\n    botname: "EgoistaBot",\n    fecha: "${fecha}"\n         }\n     };`
+global.author = `E\nG\nO\nI\nS\nT\nA\n\n👑`
 //╰────────────────────╯	
 	
 
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑴𝑺𝑮 𝑫𝑬 𝑬𝑺𝑷𝑬𝑹𝑨◞ • 🈸
-global.wait = '⏳Aɢᴜᴀʀᴅᴇ ᴜɴ ᴍᴏᴍᴇɴᴛᴏ... ฅ^•ﻌ•^ฅ⏳'
+global.wait = '⏳Aɢᴜᴀʀᴅᴇ ᴜɴ ᴍᴏᴍᴇɴᴛᴏ... 💜⏳'
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
-
 
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑰𝑴𝑨́𝑮𝑬𝑵𝑬𝑺◞ • 🌇
@@ -131,14 +77,12 @@ global.nyancaterror = fs.readFileSync('./storage/image/nyancaterror.jpg')
 global.ftextjpg = fs.readFileSync('./storage/image/ftextjpg.jpg')
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
-
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑳𝑰𝑵𝑲𝑺◞ • 🌿
 global.linkgc = 'https://chat.whatsapp.com/D2kkLywqKa0G3IfIm7eNf2'
 global.nycuser = 'https://github.com/ALBERTO9883'
 global.script = 'https://github.com/ALBERTO9883/NyanCatBot-MD'
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
-
 
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑺𝑻𝑰𝑪𝑲𝑬𝑹 𝑽𝑬𝑹𝑰𝑭𝑰𝑪𝑨𝑫𝑶◞ • 🌺
@@ -175,13 +119,13 @@ global.fvideo = {key: { fromMe: false,participant: `0@s.whatsapp.net`, ...(false
 global.fgclink = {key: {participant: "0@s.whatsapp.net","remoteJid": "0@s.whatsapp.net"},"message": {"groupInviteMessage": {"groupJid": "6288213840883-1616169743@g.us","inviteCode": "m","groupName": "Alberto", "caption": `${botname}\n      ${me}`, 'jpegThumbnail': catalogo}} }
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑷𝑹𝑶𝑫𝑼𝑪𝑻𝑶 𝑽𝑬𝑹𝑰𝑭𝑰𝑪𝑨𝑫𝑶◞ • 🌺
-global.fproducto = { key: { fromMe: false, participant: `0@s.whatsapp.net`, ...(false ? { remoteJid: "17608914335@s.whatsapp.net" } : {}) }, message: { "productMessage": { "product": { "productImage":{ "mimetype": "image/jpeg", "jpegThumbnail": catalogo }, "title": `${botname}`, "description": "NyanCatBot-MD", "currencyCode": "USD", "priceAmount1000": "200000000", "retailerId": "Ghost", "productImageCount": 1 }, "businessOwnerJid": `0@s.whatsapp.net` }}}
+global.fproducto = { key: { fromMe: false, participant: `0@s.whatsapp.net`, ...(false ? { remoteJid: "17608914335@s.whatsapp.net" } : {}) }, message: { "productMessage": { "product": { "productImage":{ "mimetype": "image/jpeg", "jpegThumbnail": catalogo }, "title": `${botname}`, "description": "EgoistaBot-MD", "currencyCode": "USD", "priceAmount1000": "200000000", "retailerId": "Ghost", "productImageCount": 1 }, "businessOwnerJid": `0@s.whatsapp.net` }}}
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑳𝑰𝑽𝑬 𝑳𝑶𝑪𝑨𝑳𝑰𝒁𝑨𝑪𝑰𝑶́𝑵◞ • 🌺
 global.liveloc = { key: { fromMe: false, participant: `0@s.whatsapp.net`, ...(false  ? { remoteJid: "status@broadcast" } : {}) }, message: { "liveLocationMessage": { "caption":`${botname}`,"h": `${botname}`, 'jpegThumbnail': catalogo}}}
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑷𝑹𝑶𝑫𝑼𝑪𝑻𝑶 𝑽𝑬𝑹𝑰𝑭𝑰𝑪𝑨𝑫𝑶 2◞ • 🌺
-global.fproducto2 = { key: { fromMe: false, participant: `0@s.whatsapp.net`, ...(false ? { remoteJid: "status@broadcast" } : {})}, message: { "productMessage": { "product": { "productImage":{ "mimetype": "image/jpeg", "jpegThumbnail": catalogo }, "title": `${botname}`, "retailerId": "🐱⸽⃕NʏᴀɴCᴀᴛBᴏᴛ - MD🍁⃨፝⃕✰", "productImageCount": 1 }, "businessOwnerJid": `0@s.whatsapp.net` }}}
+global.fproducto2 = { key: { fromMe: false, participant: `0@s.whatsapp.net`, ...(false ? { remoteJid: "status@broadcast" } : {})}, message: { "productMessage": { "product": { "productImage":{ "mimetype": "image/jpeg", "jpegThumbnail": catalogo }, "title": `${botname}`, "retailerId": "💜⸽⃕EgoístaBot - MD👑⃨፝⃕✰", "productImageCount": 1 }, "businessOwnerJid": `0@s.whatsapp.net` }}}
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑽𝑰𝑬𝑾𝑶𝑵𝑪𝑬 𝑽𝑬𝑹𝑰𝑭𝑰𝑪𝑨𝑫𝑶◞ • 🌺
 global.fakevoimg = { key: { fromMe: false, participant: '0@s.whatsapp.net', remoteJid: 'status@broadcast' }, message: { imageMessage: { mimetype: 'image/jpeg', caption: botname, jpegThumbnail: catalogo, viewOnce: true }}}
@@ -211,7 +155,7 @@ global.fpoll = {"key": {"fromMe": false,"participant": "0@s.whatsapp.net","remot
 
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 //• ↳ ◜𝑨𝑫 𝑫𝑬 𝑮𝑹𝑼𝑷𝑶◞ • 🌄
-global.adgp = { contextInfo: { externalAdReply: { showAdAttribution: true, title: '🐱⸽⃕NʏᴀɴCᴀᴛBᴏᴛ - MD🍁⃨፝⃕✰', body: global.botname, sourceUrl: global.linkgc, thumbnail: miniurl }}}
+global.adgp = { contextInfo: { externalAdReply: { showAdAttribution: true, title: '💜⸽⃕EgoístaBot - MD👑⃨፝⃕✰', body: global.botname, sourceUrl: global.linkgc, thumbnail: miniurl }}}
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
 
 //▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰
@@ -270,7 +214,6 @@ global.rpg = {
     else return emot[results[0][0]]
   }
 }
-
 
 let file = fileURLToPath(import.meta.url)
 watchFile(file, () => {
