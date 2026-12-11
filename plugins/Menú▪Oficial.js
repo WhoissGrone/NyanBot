@@ -1,276 +1,143 @@
-import { promises } from 'fs'
-import { join } from 'path'
-import fetch from 'node-fetch'
-import { xpRange } from '../lib/levelling.js'
+import moment from 'moment-timezone'
+import os from 'os'
+moment.locale('es')
 
-let handler = async (m, { conn, usedPrefix: _p, __dirname }) => {
-let prem = global.prems.includes(m.sender.split`@`[0])
-let tags = {
-  'main': 'Menús📒',
-  'info': 'Información👨‍💻',
-  'search': 'Busquedas🔎',
-  'game': 'Juegos🕹️',
-  'xp': 'Nivel Y Economía⚖️',
-  'rpg': 'RPG⚔',
-  'rg': 'Registro🗃️',
-  'sticker': 'Sticker🏞️',
-  'frases': 'Frases🥀',
-   'img': 'Imágenes🪴',
-  'group': 'Grupo👻',
-  'logo': 'Maker Y Logos📝',
-  'nable': 'Des/Activar opciones⚙️', 
-  'premium': 'Premium🪪',
-  'nime': 'Anime㊗',
-  'downloader': 'Descargas📥',
-  'tools': 'Herramientas🧰',
-  'fun': 'Diversión🎭',
-  'database': 'Base de Datos🗄️',
-  'nsfw': 'Nsfw🔞', 
-  'owner': 'Creador📌', 
-  'advanced': 'Avanzado🖥️',
-  'audio': 'Efecto de Audios🔊', 
-}
-const defaultMenu = {
-  before: `
-*┏━「💜⸽⃕EgoístaBot-MD👑⃨፝⃕✰」━⊜*
-┃⋄ 🕒 *Hora*: %time
-┃⋄ 🗓 *Fecha*: %date
-┃⋄ 📅 *Día*: %week
-┗━━◘
-
-┏━━⊜ *_INFO USER_* ━⊜
-┃⋄ 📇 *Nombre*:  %taguser
-┃⋄ 🍪 *Galletas*: %cookie
-┃⋄ 📊 *Nivel*: %level (%exp / %maxexp) 
-┃⋄ ✨ *Exp*: %totalexp
-┃⋄ 📍 *Rol*: %role
-┃⋄ 🪪 *Premium*: ${prem ? '✅' : '❌'}
-┗━━◘
-
-┏━━⊜ *_INFO BOT_* ━⊜
-┃⋄ 👤 *Owner*: Egoísta 👑
-┃⋄ 💻 *Versión*: %version
-┃⋄ 📊 *Usuarios*: %totalreg
-┃⋄ 🗃️ *Lib*: Baileys-MD
-┃⋄ 🧪 *Modo:* ${global.opts['self'] ? 'Privado': 'Público'}
-┃⋄ 📈 *Tiempo Activo*: %uptime
-┗━━◘
-%readmore
-┏━━━━━━━━━━━━━━┓
-┃⋄ *_Características del Menú_*
-┃
-┃ •🪪 = *_Premium_*
-┃ •🍪 = *_Galletas_*
-┗━━━━━━━━━━━━━━┛\n
-  ≡ \`\`\`LISTA DE MENUS\`\`\`
-`.trimStart(),
-  header: '*┏━⊜「 %category 」*',
-  body: '*┃›* %cmd %islimit %isPremium',
-  footer: '*┗━⬣*\n',
-  after: '',
+const CATEGORY_META = {
+info: 'INFO', descargas: 'DESCARGAS', buscadores: 'BÚSQUEDA',
+grupo: 'GRUPOS', fun: 'DIVERSIÓN', ia: 'INTELIGENCIA',
+tools: 'HERRAMIENTAS', sticker: 'STICKERS', config: 'CONFIG',
+owner: 'OWNER', main: 'GENERAL', game: 'JUEGOS', rpg: 'RPG',
+anime: 'ANIME', internet: 'INTERNET', image: 'IMÁGENES'
 }
 
-  try {
-    let _package = JSON.parse(await promises.readFile(join(__dirname, '../package.json')).catch(_ => ({}))) || {}
-    let { exp, cookie, level, role } = global.db.data.users[m.sender]
-    let { min, xp, max } = xpRange(level, global.multiplier)
-    let name
-    try { name = await conn.getName(m.sender) } catch { name = m.sender.split('@')[0] }
-    if (!name || typeof name !== 'string') name = m.sender.split('@')[0]
-    let d = new Date(new Date + 3600000)
-    let locale = 'es'
-    let weton = ['Pahing', 'Pon', 'Wage', 'Kliwon', 'Legi'][Math.floor(d / 84600000) % 5]
-    let week = d.toLocaleDateString(locale, { weekday: 'long' })
-    let date = d.toLocaleDateString(locale, {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    })
-    let dateIslamic = Intl.DateTimeFormat(locale + '-TN-u-ca-islamic', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    }).format(d)
-    let time = d.toLocaleTimeString(locale, {
-      hour: 'numeric',
-      minute: 'numeric',
-      second: 'numeric',
-      hour12: true
-    })
-    let _uptime = process.uptime() * 1000
-    let _muptime
-    if (process.send) {
-      process.send('uptime')
-      _muptime = await new Promise(resolve => {
-        process.send('uptime')
-        process.once('message', resolve)
-        setTimeout(resolve, 1000)
-      }) * 1000
-    }
-    let muptime = clockString(_muptime)
-    let uptime = clockString(_uptime)
-    let totalreg = Object.keys(global.db.data.users).length
-    let rtotalreg = Object.values(global.db.data.users).filter(user => user.registered == true).length
-     let help = Object.values(global.plugins).filter(plugin => !plugin.disabled).map(plugin => {
-      return {
-        help: Array.isArray(plugin.help) ? plugin.help : [plugin.help],
-        tags: Array.isArray(plugin.tags) ? plugin.tags : [plugin.tags],
-        prefix: 'customPrefix' in plugin,
-        cookie: plugin.cookie,
-        premium: plugin.premium,
-        enabled: !plugin.disabled,
-      }
-    })
-    for (let plugin of help)
-      if (plugin && 'tags' in plugin)
-        for (let tag of plugin.tags)
-          if (!(tag in tags) && tag) tags[tag] = tag
-    conn.menu = conn.menu ? conn.menu : {}
-    let before = conn.menu.before || defaultMenu.before
-    let header = conn.menu.header || defaultMenu.header
-    let body = conn.menu.body || defaultMenu.body
-    let footer = conn.menu.footer || defaultMenu.footer
-    let after = conn.menu.after || (conn.user.jid == global.conn.user.jid ? '' : `Powered by https://wa.me/${global.conn.user.jid.split`@`[0]}`) + defaultMenu.after
-    let _text = [
-      before,
-      ...Object.keys(tags).map(tag => {
-        return header.replace(/%category/g, tags[tag]) + '\n' + [
-          ...help.filter(menu => menu.tags && menu.tags.includes(tag) && menu.help).map(menu => {
-            return menu.help.map(help => {
-              return body.replace(/%cmd/g, menu.prefix ? help : '%p' + help)
-                .replace(/%islimit/g, menu.cookie ? '◜🍪◞' : '')
-                .replace(/%isPremium/g, menu.premium ? '◜🪪◞' : '')
-                .trim()
-            }).join('\n')
-          }),
-          footer
-        ].join('\n')
-      }),
-      after
-    ].join('\n')
-    let text = typeof conn.menu == 'string' ? conn.menu : typeof conn.menu == 'object' ? _text : ''
-    let meName = 'Egoísta Bot 👑'
-    try { meName = conn.getName(conn.user.jid) || meName } catch {}
-    let replace = {
-      '%': '%',
-      p: _p, uptime, muptime,
-      taguser: '@' + m.sender.split("@s.whatsapp.net")[0],
-      wasp: '@0',
-      me: meName,
-      npmname: _package.name,
-      version: _package.version,
-      npmdesc: _package.description,
-      npmmain: _package.main,
-      author: _package.author?.name || 'Egoísta 👑',
-      license: _package.license,
-      exp: exp - min,
-      maxexp: xp,
-      totalexp: exp,
-      xp4levelup: max - exp,
-      github: _package.homepage ? _package.homepage.url || _package.homepage : '[unknown github url]',
-      greeting, level, cookie, name, weton, week, date, dateIslamic, time, totalreg, rtotalreg, role,
-      readmore: readMore
-    }
-    text = text.replace(new RegExp(`%(${Object.keys(replace).sort((a, b) => b.length - a.length).join`|`})`, 'g'), (_, name) => '' + replace[name])
-    text = String(text.trim())
-    if (!text) text = '💜 Egoísta Bot 👑\nMenú no disponible, intenta de nuevo.'
+const ICONOS_CATEGORIA = {
+info: '💜', descargas: '👑', buscadores: '💜', grupo: '👑',
+fun: '💜', ia: '👑', tools: '💜', sticker: '👑',
+config: '💜', owner: '👑', main: '💜', game: '👑',
+rpg: '💜', anime: '👑', internet: '💜', image: '👑'
+}
 
-    // 💜 Reacción
-    try { await m.react('💜') } catch {}
+const TOP_COMANDOS_FIJO = ['.play', '.sticker', '.ia', '.menu', '.ytmp4']
 
-    // ✅ PASO 1: Intenta mandar con miniatura morada
-    // ✅ PASO 2: Si falla, manda solo texto plano
-    // ✅ PASO 3: Si falla, manda con conn.reply
-    let enviado = false
-    try {
-      let thumb = global.imgmenu
-      if (!Buffer.isBuffer(thumb)) {
-        try { thumb = await (await fetch('https://files.evogb.win/yoMAez.jpg')).buffer() } catch { thumb = null }
-      }
-      await conn.sendMessage(m.chat, {
-        text: text,
-        mentions: conn.parseMention(text),
-        contextInfo: {
-          mentionedJid: conn.parseMention(text),
-          externalAdReply: {
-            title: '💜 Egoísta Bot 👑',
-            body: '💜 Menú Oficial - Egoísta Bot',
-            thumbnailUrl: 'https://files.evogb.win/yoMAez.jpg',
-            thumbnail: thumb,
-            sourceUrl: 'https://chat.whatsapp.com/IVgxD0TWWuSA0lVoexudIS',
-            mediaType: 1,
-            renderLargerThumbnail: true
-          }
-        }
-      }, { quoted: m })
-      enviado = true
-    } catch (e1) {
-      console.log('[MENU] Falló con miniatura, intento texto plano:', e1.message)
-    }
+const FRASES_EGOISTA = [
+"La corona llegó... y Egoísta manda",
+"Siendo egoísta, un comando a la vez",
+"La noche es mía y Egoísta está en línea",
+"Cuidado con la corona, pesa",
+"Hoy toca ser egoísta hasta amanecer",
+"Si no hay corona, hay Egoísta",
+"Ser egoísta es mi superpoder",
+"EGOÍSTA BOT - Donde la corona manda 👑",
+"Más egoísta que nunca"
+]
 
-    if (!enviado) {
-      try {
-        await conn.sendMessage(m.chat, { text: text, mentions: conn.parseMention(text) }, { quoted: m })
-        enviado = true
-      } catch (e2) {
-        console.log('[MENU] Falló texto plano:', e2.message)
-      }
-    }
+let handler = async (m, { conn }) => {
+try {
+let start = performance.now()
+await conn.sendMessage(m.chat, { react: { text: '💜', key: m.key } })
 
-    if (!enviado) {
-      await conn.reply(m.chat, text, m, { mentions: conn.parseMention(text) })
-    }
+const fecha = moment.tz('America/Lima').format('dddd')
+const fecha2 = moment.tz('America/Lima').format('DD [de] MMMM [de] YYYY')
+const hora = moment.tz('America/Lima').format('hh:mm:ss a')
+const uptime = process.uptime()
+const dias = Math.floor(uptime / 86400)
+const horas = Math.floor((uptime % 86400) / 3600)
+const minutos = Math.floor((uptime % 3600) / 60)
+const ram = (process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)
+const totalram = (os.totalmem() / 1024 / 1024 / 1024).toFixed(2)
+const plugins = Object.values(global.plugins || {}).filter(p =>!p?.disabled)
+const pluginsCount = plugins.length
+const totalUsers = Object.keys(global.db.data.users || {}).length
 
-  } catch (e) {
-    console.log('[MENU ERROR]', e)
-    try { await conn.reply(m.chat, '💜 Egoísta Bot 👑\nHubo un error al generar el menú: ' + e.message, m) } catch {}
-    throw e
+const byTag = {}
+for (const plugin of plugins) {
+  const tags = Array.isArray(plugin.tags)? plugin.tags : (plugin.tags? [plugin.tags] : [])
+  const helps = Array.isArray(plugin.help)? plugin.help : (plugin.help? [plugin.help] : [])
+  for (const tag of tags) {
+    const t = tag.toLowerCase()
+    if (!byTag[t]) byTag[t] = new Set()
+    for (const h of helps) if (typeof h === 'string' && h.trim()) byTag[t].add(h.trim())
   }
 }
 
-handler.help = ['menu', 'help']
-handler.tags = ['main']
-handler.command = ['menu', 'help', 'menú'] 
-handler.register = false
+const userName = m.pushName || 'Usuario'
+const IMG_MENU = 'https://files.evogb.win/pq9scK.jpg'
+const ping = Math.round(performance.now() - start)
+const ownerNum = global.owner?.[0]?.[0] || '51916441521'
+
+const hourNow = moment.tz('America/Lima').hour()
+let saludo = hourNow < 12? 'Buenos días' : hourNow < 18? 'Buenas tardes' : 'Buenas noches'
+const fraseRandom = FRASES_EGOISTA[Math.floor(Math.random() * FRASES_EGOISTA.length)]
+const estadoBot = dias > 0? `En línea • ${dias}d ${horas}h` : `En línea • ${horas}h ${minutos}m`
+
+const EMOJIS_EXTRA = ['💜','👑']
+let emojiIndex = 0
+
+// TOP dinámico: si hay contador real lo usa, si no usa la lista fija
+let TOP_COMANDOS = TOP_COMANDOS_FIJO
+let uso = global.cmdUsage || {}
+let ordenados = Object.entries(uso).sort((a,b) => b[1]-a[1]).map(([cmd]) => cmd.startsWith('.') ? cmd : '.'+cmd)
+if (ordenados.length >= 3) TOP_COMANDOS = ordenados.slice(0, 5)
+
+let menuTexto = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱
+
+─── ꒰👑꒱ VERSIÓN 3.0 EGOÍSTA ───
+꒰꒱ estado: *${estadoBot}* • Ping: ${ping}ms
+
+꒰💜꒱ ${saludo} @${userName}
+> *"${fraseRandom}"*
+
+─── ꒰💜꒱ TOP COMANDOS ───
+${TOP_COMANDOS.map((c,i) => `꒰💜꒱ ${i+1}. ${c}`).join(' | ')}
+
+─── ꒰👑꒱ INFORMACION ───
+꒰꒱ Usuarios: ${totalUsers} | Comandos: ${pluginsCount}
+꒰💜꒱ Owner: @${ownerNum}
+꒰👑꒱ RAM: ${ram}mb/${totalram}gb
+꒰💜꒱ Edición: EGOÍSTA BOT
+
+꒰꒱ *${fecha}* ─ ${fecha2} ─ ${hora}
+
+> ꒰💜꒱ Usa . antes de cada comando
+
+`
+
+const ordenPrioridad = ['info', 'descargas', 'buscadores', 'grupo', 'fun', 'ia', 'tools', 'sticker', 'game', 'rpg', 'anime', 'internet', 'image', 'config', 'owner', 'main']
+const tagsOrdenados = [...new Set([...ordenPrioridad,...Object.keys(byTag)])].filter(t => byTag[t])
+
+for (const tag of tagsOrdenados) {
+  const set = byTag[tag]
+  if (!set || set.size === 0) continue
+  const cmds = [...set].sort()
+
+  const icono = ICONOS_CATEGORIA[tag] || EMOJIS_EXTRA[emojiIndex++ % EMOJIS_EXTRA.length]
+  const nombreCat = CATEGORY_META[tag] || tag.toUpperCase()
+
+  menuTexto += `─── ꒰${icono}꒱ ${nombreCat} [${cmds.length}] ───\n`
+  for (const c of cmds) {
+    menuTexto += ` ${icono} ➛ .${c}\n`
+  }
+  menuTexto += ` ꒰💜꒱ ───\n\n`
+}
+
+menuTexto += `\n─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───\n꒰💜꒱ Número: +51 916 441 521\n꒰👑꒱ Owner: @${ownerNum}\n꒰💜꒱ Version: 3.0 EGOÍSTA BOT\n\n> "La corona llegó... y Egoísta manda" 👑\n> "EGOÍSTA BOT - Donde la corona manda"`
+
+await conn.sendMessage(m.chat, {
+  image: { url: IMG_MENU },
+  caption: menuTexto.trim(),
+  mentions: [m.sender, `${ownerNum}@s.whatsapp.net`]
+}, { quoted: m })
+
+} catch (e) {
+const fecha = moment.tz('America/Lima').format('DD/MM/YYYY hh:mm:ss a')
+const head = `꒰💜꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ꒰👑꒱\n\n꒰꒱ ${fecha}\n`
+const foot = `\n\n─── ꒰👑꒱ 𝗘𝗚𝗢𝗜́𝗦𝗧𝗔 𝗕𝗢𝗧 ───\n꒰💜꒱ Número: +51 916 441 521`
+await conn.sendMessage(m.chat, { text: head + `\n─── ꒰👑꒱ ERROR ───\n\n꒰💜꒱ *ERROR EGOÍSTA*: ${e.message}\n꒰👑꒱ Se cayó la corona...` + foot }, { quoted: m })
+}
+}
+
+handler.help = ['menu']
+handler.tags = ['info']
+handler.command = ['menu', 'help', 'menú']
 
 export default handler
-
-const more = String.fromCharCode(8206)
-const readMore = more.repeat(4001)
-
-function clockString(ms) {
-  let h = isNaN(ms) ? '--' : Math.floor(ms / 3600000)
-  let m = isNaN(ms) ? '--' : Math.floor(ms / 60000) % 60
-  let s = isNaN(ms) ? '--' : Math.floor(ms / 1000) % 60
-  return [h, m, s].map(v => v.toString().padStart(2, 0)).join(':')
-}
-
-  var ase = new Date();
-  var hour = ase.getHours();
-switch(hour){
-  case 0: hour = 'una linda noche 🌙'; break;
-  case 1: hour = 'una linda noche 💤'; break;
-  case 2: hour = 'una linda noche 🦉'; break;
-  case 3: hour = 'una linda mañana ✨'; break;
-  case 4: hour = 'una linda mañana 💫'; break;
-  case 5: hour = 'una linda mañana 🌅'; break;
-  case 6: hour = 'una linda mañana 🌄'; break;
-  case 7: hour = 'una linda mañana 🌅'; break;
-  case 8: hour = 'una linda mañana 💫'; break;
-  case 9: hour = 'una linda mañana ✨'; break;
-  case 10: hour = 'un lindo dia 🌞'; break;
-  case 11: hour = 'un lindo dia 🌨'; break;
-  case 12: hour = 'un lindo dia ❄'; break;
-  case 13: hour = 'un lindo dia 🌤'; break;
-  case 14: hour = 'una linda tarde 🌇'; break;
-  case 15: hour = 'una linda tarde 🥀'; break;
-  case 16: hour = 'una linda tarde 🌹'; break;
-  case 17: hour = 'una linda tarde 🌆'; break;
-  case 18: hour = 'una linda noche 🌙'; break;
-  case 19: hour = 'una linda noche 🌃'; break;
-  case 20: hour = 'una linda noche 🌌'; break;
-  case 21: hour = 'una linda noche 🌃'; break;
-  case 22: hour = 'una linda noche 🌙'; break;
-  case 23: hour = 'una linda noche 🌃'; break;
-}
-  var greeting = "Espero que tengas " + hour;
